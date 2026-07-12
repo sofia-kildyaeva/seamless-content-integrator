@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт-клиент</title>
+
+    <script src="partner-launcher.js" defer></script>
+</head>
+<body>
+    <div style="padding: 20px; max-width: 1200px; margin: 0 auto;">
+        <h1>Сайт-клиент</h1>
+        <p>Добро пожаловать! Ниже находится кнопка для запуска партнёрского контента.</p>
+
+        <button id="open-app-btn" style="padding: 10px 20px; cursor: pointer;">
+            Запустить приложение
+        </button>
+
+        <div style="margin-top: 40px; height: 1200px; background: linear-gradient(#eee, #ccc); padding: 10px;">
+            <p>Скоро тут появится много контента...</p>
+        </div>
+    </div>
+
+    <script>
+        const button = document.getElementById('open-app-btn');
+        button.addEventListener('click', () => {
+            if (document.querySelector('partner-launcher')) return;
+
+            const launcher = document.createElement('partner-launcher');
+            launcher.setAttribute('src', 'partner-app/index.html');
+            document.body.appendChild(launcher);
+        });
+    </script>
+</body>
+</html>

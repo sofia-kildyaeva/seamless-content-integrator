@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Внешнее приложение</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(#1e3c72, #3162b5);
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .app-box {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed rgba(255,255,255,0.4);
+            border-radius: 10px;
+        }
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #c0392b;
+        }
+  </style>
+</head>
+<body style="background-color: #2c3e50; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif;">
+    <div class="app-box">
+        <h1>Внешнее приложение</h1>
+        <p>Добро пожаловать!</p>
+        <button id="exit-btn">Выйти</button>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            window.parent.postMessage({ type: 'APP_READY' }, '*');
+        }, 1500);
+
+        document.getElementById('exit-btn').addEventListener('click', () => {
+            window.parent.postMessage({ type: 'APP_CLOSE' }, '*');
+        })
+    </script>
+</body>
+</html>
